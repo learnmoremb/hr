@@ -24,6 +24,10 @@ bench set-redis-socketio-host redis://redis:6379
 sed -i '/redis/d' ./Procfile
 sed -i '/watch/d' ./Procfile
 
+# bench serve now defaults to binding 127.0.0.1, which is unreachable through
+# the Docker port mapping - force it to bind on all interfaces
+sed -i 's/^web: bench serve.*/web: bench serve --port 8000 --host 0.0.0.0/' ./Procfile
+
 bench get-app erpnext
 bench get-app hrms
 
